@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Word Alchemy — Fuse Two Words Into One</title>
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div id="app" class="app">
+  <header class="topbar">
+    <div class="brand">⚗️ WORD ALCHEMY</div>
+    <div class="top-stats">
+      <span class="stat">Round <b id="roundLabel">–</b></span>
+      <span class="stat">Score <b id="scoreLabel">0</b></span>
+      <span class="stat">Time <b id="timeLabel">0:00</b></span>
+    </div>
+  </header>
+
+  <!-- START / HOW TO PLAY -->
+  <section id="screenStart" class="screen">
+    <h1 class="title">⚗️ WORD ALCHEMY</h1>
+    <p class="tagline">Two words go in. One brand-new word comes out.</p>
+
+    <div class="howto">
+      <h2>How to play</h2>
+      <ol>
+        <li><b>FUSE:</b> two ingredient words appear in the flasks. Read the clue, then type the single new word they fuse into. <span class="example">SMOKE + FOG = <b>SMOG</b></span></li>
+        <li><b>SPLIT:</b> some rounds run backwards — you get the fused word and one ingredient. Type the missing ingredient. <span class="example">BRUNCH − LUNCH = <b>BREAKFAST</b></span></li>
+        <li><b>3 tries</b> per round. Every wrong guess lights up letter tiles: <span class="tile-demo good">green</span> = right letter, right spot; <span class="tile-demo warm">amber</span> = in the word, wrong spot; <span class="tile-demo cold">grey</span> = not in the word.</li>
+        <li><b>Hint</b> reveals one letter but costs 15 points. A perfect round is 100 points; each extra try costs 25.</li>
+      </ol>
+      <p class="controls"><b>Controls:</b> type letters on your keyboard, <kbd>Enter</kbd> to brew your guess, <kbd>Backspace</kbd> to erase. Mouse: click <b>Hint</b>, <b>Give up</b>, or the on-screen keys.</p>
+      <p class="twist"><b>The twist:</b> you are not guessing a hidden word — you are inventing one. Every answer is a real portmanteau: two everyday words melted together.</p>
+    </div>
+
+    <button id="btnStart" class="big-btn">▶ Start brewing</button>
+    <p class="fineprint">8 rounds · no install · no network · your words stay on this page</p>
+  </section>
+
+  <!-- PLAY -->
+  <section id="screenPlay" class="screen hidden">
+    <div class="round-head">
+      <span id="roundKind" class="kind-badge">FUSE</span>
+      <span id="roundClue" class="clue"></span>
+      <span id="triesLeft" class="tries"></span>
+    </div>
+
+    <div class="flasks">
+      <div class="flask"><span class="flask-label" id="flaskALabel">Word A</span><span class="flask-word" id="flaskA">—</span></div>
+      <div class="flask-op" id="flaskOp">+</div>
+      <div class="flask"><span class="flask-label" id="flaskBLabel">Word B</span><span class="flask-word" id="flaskB">—</span></div>
+      <div class="flask-op">=</div>
+      <div class="flask answer-flask"><span class="flask-label">Your brew</span><span class="flask-word" id="flaskAnswer">?</span></div>
+    </div>
+
+    <div id="guessRows" class="guess-rows"></div>
+
+    <div class="input-row">
+      <input id="guessInput" type="text" autocomplete="off" autocapitalize="characters"
+             spellcheck="false" maxlength="14" placeholder="TYPE YOUR WORD…" aria-label="Your guess">
+      <button id="btnBrew" class="btn">Brew ⏎</button>
+      <button id="btnHint" class="btn ghost">💡 Hint (−15)</button>
+      <button id="btnGiveUp" class="btn ghost">Give up</button>
+    </div>
+
+    <div id="message" class="message"></div>
+
+    <div class="keyboard" id="keyboard"></div>
+  </section>
+
+  <!-- END -->
+  <section id="screenEnd" class="screen hidden">
+    <h1 class="title">🏆 The brew is done!</h1>
+    <p class="tagline" id="endRank">Apprentice Alchemist</p>
+    <div class="end-stats">
+      <div class="end-stat"><span class="end-num" id="endScore">0</span><span class="end-cap">points</span></div>
+      <div class="end-stat"><span class="end-num" id="endCorrect">0/8</span><span class="end-cap">rounds brewed</span></div>
+      <div class="end-stat"><span class="end-num" id="endTime">0:00</span><span class="end-cap">total time</span></div>
+      <div class="end-stat"><span class="end-num" id="endPerfect">0</span><span class="end-cap">perfect brews</span></div>
+    </div>
+    <div id="endList" class="end-list"></div>
+    <button id="btnAgain" class="big-btn">↻ Brew again</button>
+    <p class="fineprint">Word Alchemy — every answer is a real portmanteau.</p>
+  </section>
+</div>
+
+<script src="js/words.js"></script>
+<script src="js/game.js"></script>
+<script src="js/render.js"></script>
+</body>
+</html>

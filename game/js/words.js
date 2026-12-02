@@ -1,0 +1,43 @@
+/* Word Alchemy — the round deck.
+   Every entry is an original portmanteau built from two everyday words.
+   kind "fuse":  A + B = ANSWER   (player types ANSWER)
+   kind "split": ANSWER − known = missing ingredient (player types the missing word) */
+
+window.ALCHEMY_DECK = [
+  { kind: "fuse", a: "SMOKE", b: "FOG", answer: "SMOG",
+    clue: "Hazy air hanging over a busy city" },
+  { kind: "fuse", a: "BREAKFAST", b: "LUNCH", answer: "BRUNCH",
+    clue: "A late-morning meal, halfway to noon" },
+  { kind: "fuse", a: "MOTOR", b: "HOTEL", answer: "MOTEL",
+    clue: "A roadside inn for drivers" },
+  { kind: "fuse", a: "SPOON", b: "FORK", answer: "SPORK",
+    clue: "One utensil that does two jobs at lunch" },
+  { kind: "fuse", a: "WEB", b: "LOG", answer: "BLOG",
+    clue: "An online journal you read on screen" },
+  { kind: "fuse", a: "CAMERA", b: "RECORDER", answer: "CAMCORDER",
+    clue: "It films and records in one hand" },
+  { kind: "fuse", a: "STAY", b: "VACATION", answer: "STAYCATION",
+    clue: "A holiday spent at home" },
+  { kind: "fuse", a: "CYBER", b: "ORGANISM", answer: "CYBORG",
+    clue: "Half human, half machine" },
+  { kind: "fuse", a: "GUESS", b: "ESTIMATE", answer: "GUESSTIMATE",
+    clue: "A rough figure that is half a guess" },
+  { kind: "fuse", a: "INFORMATION", b: "COMMERCIAL", answer: "INFOMERCIAL",
+    clue: "A very, very long TV advert" },
+  { kind: "fuse", a: "WORK", b: "ALCOHOLIC", answer: "WORKAHOLIC",
+    clue: "Someone addicted to the office" },
+  { kind: "fuse", a: "NET", b: "CITIZEN", answer: "NETIZEN",
+    clue: "A citizen of the internet" },
+  { kind: "split", a: "BRUNCH", b: "LUNCH", answer: "BREAKFAST",
+    clue: "The fused word is BRUNCH. What meal was melted into LUNCH?" },
+  { kind: "split", a: "SMOG", b: "FOG", answer: "SMOKE",
+    clue: "The fused word is SMOG. What rises from a chimney into the FOG?" },
+  { kind: "split", a: "BLOG", b: "LOG", answer: "WEB",
+    clue: "The fused word is BLOG. What do spiders weave — and surfers surf?" },
+  { kind: "split", a: "MOTEL", b: "MOTOR", answer: "HOTEL",
+    clue: "The fused word is MOTEL. What place to sleep was melted into MOTOR?" },
+  { kind: "split", a: "SPORK", b: "FORK", answer: "SPOON",
+    clue: "The fused word is SPORK. What scoops soup — and was melted into FORK?" },
+  { kind: "split", a: "CYBORG", b: "ORGANISM", answer: "CYBER",
+    clue: "The fused word is CYBORG. What prefix was melted into ORGANISM?" },
+];
